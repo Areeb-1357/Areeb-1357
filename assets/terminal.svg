@@ -6,7 +6,7 @@ def build(T):
     random.seed(11)
     body=[]; defs=[]; n=[0]
     def an(t): return f'<animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;{t/T:.4f};1" values="0;1;1"/>'
-    def grp(t,inner): body.append(f'<g opacity="0">{an(t)}{inner}</g>')
+    def grp(t,inner): body.append(f'<g>{an(t)}{inner}</g>')
     def wipe(i,x,y,h,t,dur,w0,w1):
         defs.append(f'<clipPath id="k{i}"><rect x="{x}" y="{y}" height="{h}" width="{w0:.0f}"><animate attributeName="width" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t/T:.4f};{(t+dur)/T:.4f};1" values="{w0:.0f};{w0:.0f};{w1:.0f};{w1:.0f}"/></rect></clipPath>')
     def cmd(y,text,t):
@@ -14,7 +14,7 @@ def build(T):
         pw=4*CW+6; w=(len(text)+4)*CW+14
         d=0.024*len(text)+0.08; pause=random.uniform(0.04,0.12)
         t1=t+d*.55; t2=t1+pause; t3=t2+d*.45; m=pw+(w-pw)*.55
-        defs.append(f'<clipPath id="k{i}"><rect x="30" y="{y-17}" height="24" width="{pw:.0f}"><animate attributeName="width" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t/T:.4f};{t1/T:.4f};{t2/T:.4f};{t3/T:.4f};1" values="{pw:.0f};{pw:.0f};{m:.0f};{m:.0f};{w:.0f};{w:.0f}"/></rect></clipPath>')
+        defs.append(f'<clipPath id="k{i}"><rect x="30" y="{y-17}" height="24" width="{w:.0f}"><animate attributeName="width" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t/T:.4f};{t1/T:.4f};{t2/T:.4f};{t3/T:.4f};1" values="{pw:.0f};{pw:.0f};{m:.0f};{m:.0f};{w:.0f};{w:.0f}"/></rect></clipPath>')
         grp(t,f'<text x="34" y="{y}" clip-path="url(#k{i})"><tspan class="bl">~ </tspan><tspan class="gr">❯ </tspan><tspan class="fg">{esc(text)}</tspan></text>')
         return t3+0.14
     def line(y,t,spans,x=34):
@@ -22,8 +22,8 @@ def build(T):
         grp(t,f'<text x="{x}" y="{y}">{s}</text>')
     COL={'pu':'#bb9af7','cy':'#7dcfff','ye':'#e0af68','gr':'#9ece6a'}
     def rbar(x,y,w,frac,t,dur,cls):
-        body.append(f'<rect x="{x}" y="{y-10}" width="{w}" height="9" rx="2" fill="#292e42" opacity="0">{an(t)}</rect>')
-        body.append(f'<rect x="{x}" y="{y-10}" width="0" height="9" rx="2" fill="{COL[cls]}"><animate attributeName="width" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t/T:.4f};{(t+dur)/T:.4f};1" values="0;0;{w*frac:.0f};{w*frac:.0f}"/></rect>')
+        body.append(f'<rect x="{x}" y="{y-10}" width="{w}" height="9" rx="2" fill="#292e42">{an(t)}</rect>')
+        body.append(f'<rect x="{x}" y="{y-10}" width="{w*frac:.0f}" height="9" rx="2" fill="{COL[cls]}"><animate attributeName="width" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t/T:.4f};{(t+dur)/T:.4f};1" values="0;0;{w*frac:.0f};{w*frac:.0f}"/></rect>')
     t=0.5; y=112
     t=cmd(y,'whoami',t); y+=L
     line(y,t,[('bl','areeb basheer',0),('mu',' — aiml student · python tooling · web dev · India · Hyderabad',0)]); t+=.15; y+=L+10
@@ -68,13 +68,13 @@ def build(T):
     t=cmd(y,'sudo ./exploit --target comfort_zone',t); y+=L
     line(y,t,[('mu','[sudo] password for areeb: ',0),('fg','········',0)]); y+=L; t+=.4
     line(y,t,[('gr','[+] payload delivered [',0)])
-    body.append(f'<rect x="258" y="{y-11}" width="200" height="10" rx="2" fill="#292e42" opacity="0">{an(t)}</rect>')
-    body.append(f'<rect x="258" y="{y-11}" width="0" height="10" rx="2" fill="#9ece6a"><animate attributeName="width" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t/T:.4f};{(t+.8)/T:.4f};1" values="0;0;200;200"/></rect>')
+    body.append(f'<rect x="258" y="{y-11}" width="200" height="10" rx="2" fill="#292e42">{an(t)}</rect>')
+    body.append(f'<rect x="258" y="{y-11}" width="200" height="10" rx="2" fill="#9ece6a"><animate attributeName="width" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t/T:.4f};{(t+.8)/T:.4f};1" values="0;0;200;200"/></rect>')
     grp(t+.8,f'<text x="464" y="{y}" class="gr">] 100%</text>'); y+=L; t+=1.0
     line(y,t,[('gr','[+] persistence established',0),('mu',' — now shipping, one commit at a time.',0)]); y+=L+8; t+=.35
     grp(t,f'<text x="34" y="{y}"><tspan class="bl">~ </tspan><tspan class="gr">❯</tspan></text><rect x="76" y="{y-13}" width="9" height="16" fill="#c0caf5"><animate attributeName="opacity" dur="1s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.5;1" values="1;0;1"/></rect>')
     H=int(y+58)
-    R=64; cx=gcx; cy=gy-14; tilt=math.radians(24); N=30; PTS=36
+    R=64; cx=gcx; cy=gy-14; tilt=math.radians(24); N=15; PTS=30
     def proj(phi,lon):
         x=math.cos(phi)*math.sin(lon); yy=math.sin(phi); z=math.cos(phi)*math.cos(lon)
         y2=yy*math.cos(tilt)-z*math.sin(tilt); z2=yy*math.sin(tilt)+z*math.cos(tilt); s=1+z2*0.06
@@ -94,14 +94,16 @@ def build(T):
             vals.append(' '.join(pts))
         globe.append(f'<polyline fill="none" stroke="#7dcfff" stroke-opacity=".75" stroke-width="1.1" points="{vals[0]}"><animate attributeName="points" dur="5s" repeatCount="indefinite" values="{";".join(vals)}"/></polyline>')
     a=R+26; b=R*0.30
-    ring=f'<g transform="rotate(-18 {cx} {cy})"><ellipse cx="{cx}" cy="{cy}" rx="{a}" ry="{b:.0f}" fill="none" stroke="#bb9af7" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 5"/><circle r="4" fill="#9ece6a"><animateMotion dur="4.5s" repeatCount="indefinite" path="M{cx-a},{cy} a{a},{b:.0f} 0 1,0 {2*a},0 a{a},{b:.0f} 0 1,0 {-2*a},0"/></circle></g>'
+    ring=f'<g transform="rotate(-18 {cx} {cy})"><ellipse cx="{cx}" cy="{cy}" rx="{a}" ry="{b:.0f}" fill="none" stroke="#bb9af7" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 5"/><circle cx="{cx-a}" cy="{cy}" r="4" fill="#9ece6a"><animateMotion dur="4.5s" repeatCount="indefinite" path="M0,0 a{a},{b:.0f} 0 1,0 {2*a},0 a{a},{b:.0f} 0 1,0 {-2*a},0"/></circle></g>'
     a2=R+14; b2=R*0.22
-    sat2=f'<g transform="rotate(62 {cx} {cy})"><ellipse cx="{cx}" cy="{cy}" rx="{a2}" ry="{b2:.0f}" fill="none" stroke="#7aa2f7" stroke-opacity=".35" stroke-width="1"/><circle r="3" fill="#7dcfff"><animateMotion dur="7s" repeatCount="indefinite" path="M{cx-a2},{cy} a{a2},{b2:.0f} 0 1,1 {2*a2},0 a{a2},{b2:.0f} 0 1,1 {-2*a2},0"/></circle></g>'
+    sat2=f'<g transform="rotate(62 {cx} {cy})"><ellipse cx="{cx}" cy="{cy}" rx="{a2}" ry="{b2:.0f}" fill="none" stroke="#7aa2f7" stroke-opacity=".35" stroke-width="1"/><circle cx="{cx-a2}" cy="{cy}" r="3" fill="#7dcfff"><animateMotion dur="7s" repeatCount="indefinite" path="M0,0 a{a2},{b2:.0f} 0 1,1 {2*a2},0 a{a2},{b2:.0f} 0 1,1 {-2*a2},0"/></circle></g>'
     float_=f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="4s" repeatCount="indefinite"/>{"".join(globe)}{ring}{sat2}</g>'
-    globe_g=f'<g opacity="0">{an(globe_t)}{float_}<text x="{cx}" y="{cy+R+28}" text-anchor="middle" class="mu" font-size="11">[ NODE: HYDERABAD · IN ]</text></g>'
+    globe_g=f'<g>{an(globe_t)}{float_}<text x="{cx}" y="{cy+R+28}" text-anchor="middle" class="mu" font-size="11">[ NODE: HYDERABAD · IN ]</text></g>'
     fa=(T-0.9)/T; fb=(T-0.3)/T
-    svg=f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono','Fira Code','Cascadia Code','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="15">
-<defs><style>.mu{{fill:#565f89}}.fg{{fill:#c0caf5}}.bl{{fill:#7aa2f7}}.cy{{fill:#7dcfff}}.gr{{fill:#9ece6a}}.pu{{fill:#bb9af7}}.ye{{fill:#e0af68}}.rd{{fill:#f7768e}}</style>
+    svg=f'''<?xml version="1.0" encoding="UTF-8"?>
+<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono','Fira Code','Cascadia Code','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="15">
+<title>areeb@arch terminal</title><desc>Animated terminal profile card for Areeb Basheer</desc>
+<defs>
 <radialGradient id="gb" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#7dcfff" stop-opacity=".2"/><stop offset="1" stop-color="#1a1b26" stop-opacity=".9"/></radialGradient>
 <clipPath id="win"><rect width="{W}" height="{H}" rx="12"/></clipPath>{''.join(defs)}</defs>
 <rect width="{W}" height="{H}" rx="12" fill="#1a1b26"/>
@@ -124,9 +126,12 @@ def build(T):
 </g>
 <rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="none" stroke="#292e42"/>
 </svg>'''
+    M={'mu':'#565f89','fg':'#c0caf5','bl':'#7aa2f7','cy':'#7dcfff','gr':'#9ece6a','pu':'#bb9af7','ye':'#e0af68','rd':'#f7768e'}
+    import re
+    svg=re.sub(r' class="(\w+)"',lambda m:f' fill="{M[m.group(1)]}"',svg)
     return svg,t,H
 _,t1,_=build(30)
 T=round(t1+6.0,1)
 svg,t2,H=build(T)
-open('terminal-v4.svg','w',encoding='utf-8').write(svg)
+open('terminal.svg','w',encoding='utf-8').write(svg)
 print(W,H,'t_end',round(t2,2),'T',T,len(svg))
